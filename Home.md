@@ -14,7 +14,7 @@ Please adhere to [these steps](https://akrabat.com/the-beginners-guide-to-contri
 
 The following contracts are to be implemented in this repository -- each contract links to a detailed specification of the functionality it is expected to expose:
 
-1. DebtRegistry.sol - _Implementing_
+1. [DebtRegistry.sol](https://github.com/dharmaprotocol/charta/wiki/DebtRegistry-Specification) - _Implementing_
 
 2. DebtToken.sol - _Implementing_
 
@@ -23,6 +23,3 @@ The following contracts are to be implemented in this repository -- each contrac
 4. DebtKernel.sol - _Not started_
 
 5. FeeRouter.sol - _Not started_
-
-
-  
