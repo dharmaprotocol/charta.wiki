@@ -1,3 +1,3 @@
 ### Contract Specifications
 
-DebtRegistry.sol
+[DebtRegistry.sol](https://github.com/dharmaprotocol/charta/wiki/DebtRegistry-Specification)
