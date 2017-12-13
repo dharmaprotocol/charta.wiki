@@ -1,4 +1,4 @@
-## DebtRegistry Specification
+## `DebtRegistry` Specification
 ### Overview
 The DebtRegistry contract serves as the canonical registry of all debt agreements issued via Dharma protocol.  We intentionally heavily restrict the mutability of the registry such that only an extremely limited set of mutations  on the registry can be executed by a well-defined set of parties.  Moreover, we design the registry in a manner that is future-proof, modular, and upgradeable.  First, we define some terminology:
 
@@ -13,7 +13,7 @@ The DebtRegistry contract serves as the canonical registry of all debt agreement
 
 5. **Owner** - the address of the contract's owner.  Can be an entity's address or a multisig wallet.
 
-6. **Version** - a string specifying the version of the **TermsContractInterface** which any given entry's **TermsContract** adheres to.  Version string adheres to [semantic versioning schema](https://semver.org/).
+6. **Version** - an address specifying the version of the **TermsContractInterface** which any given entry's **TermsContract** adheres to.  **The address is not that of the Terms Contract, but, rather, is that of the [RepaymentRouter](/dharmaprotocol/charta/wiki/RepaymentRouter-Specification) used by this particular debt agreement**, given that upgrades to the terms contract interface require a corresponding upgrade to the RepaymentRouter used.
 
 7. **Underwriter** - refer to the [the Dharma whitepaper](https://whitepaper.dharma.io/#agents).
 
@@ -50,6 +50,12 @@ Note that the registry does no validation on data mutations it undergoes -- it a
 Each type of mutation is associated with a **mutually exclusive** set of agents who are authorized to make that mutation, _i.e._ there is a set of agents that are allowed to make `INSERT` operations and a separate set of agents that are allowed to make `MODIFY_CREDITOR` operations.
 
 In practice, each set will likely only have the address of one agent in it at a time -- namely, the `INSERT` operation's permitted set will include only the `DebtKernel` contract address and the `MODIFY_CREDITOR` operation's permitted set will include only the `DebtToken` contract address.  We intentionally heavily restrict the range of permitted functionality in order to minimize the attack surface of the registry.
+
+Only the contract owner has the ability to authorize / revoke authorizations in each permission set.
+
+### Terms Contract Interface Version Link
+
+We use the deployed address of a `RepaymentRouter` contract as the functional "version" of the terms contract interface an entry expects to interact with.  This is because, were we to ever update the terms contract interface, a corresponding update to the `RepaymentRouter` would be necessary in order to maintain compatibility.  Thus, when a debtor makes a repayment for a given debt, they use the `version` field to determine what the correct address is for the `RepaymentRouter` the given debt is expected to interact with.
 
 ### Upgrade Procedures
 
