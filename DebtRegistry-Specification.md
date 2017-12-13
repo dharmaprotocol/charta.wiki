@@ -1,4 +1,5 @@
-## `DebtRegistry` Specification
+> Version 0.0.1
+
 ### Overview
 The DebtRegistry contract serves as the canonical registry of all debt agreements issued via Dharma protocol.  We intentionally heavily restrict the mutability of the registry such that only an extremely limited set of mutations  on the registry can be executed by a well-defined set of parties.  Moreover, we design the registry in a manner that is future-proof, modular, and upgradeable.  First, we define some terminology:
 

@@ -18,7 +18,7 @@ The following contracts are to be implemented in this repository -- each contrac
 
 2. DebtToken.sol - _Implementing_
 
-3. [RepaymentRouter](https://github.com/dharmaprotocol/charta/wiki/RepaymentRouter-Specification).sol - _Not started_
+3. [RepaymentRouter.sol](https://github.com/dharmaprotocol/charta/wiki/RepaymentRouter-Specification) - _Not started_
 
 4. DebtKernel.sol - _Not started_
 
